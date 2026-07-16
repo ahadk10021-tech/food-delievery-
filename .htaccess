@@ -1,0 +1,138 @@
+# ============================================================
+# APACHE CONFIGURATION
+# Foodie3D - Premium 3D Food Ordering Platform
+# ============================================================
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Set base directory (change if installed in subdirectory)
+# RewriteBase /foodie3d/
+
+# ============================================================
+# SECURITY HEADERS
+# ============================================================
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always append X-Frame-Options SAMEORIGIN
+    
+    # Prevent MIME type sniffing
+    Header set X-Content-Type-Options nosniff
+    
+    # Enable XSS protection
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Referrer policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ============================================================
+# PREVENT DIRECTORY LISTING
+# ============================================================
+Options -Indexes
+
+# ============================================================
+# PROTECT SENSITIVE FILES
+# ============================================================
+<FilesMatch "\.(sql|log|env|ini|conf|sh|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect config directory
+<FilesMatch "^config/">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ============================================================
+# URL REWRITING
+# ============================================================
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Food detail pages: /food/slug -> food-detail.php?slug=slug
+RewriteRule ^food/([a-zA-Z0-9-]+)/?$ food-detail.php?slug=$1 [L,QSA]
+
+# Category pages: /category/slug -> menu.php?category=slug
+RewriteRule ^category/([a-zA-Z0-9-]+)/?$ menu.php?category=$1 [L,QSA]
+
+# User dashboard pages
+RewriteRule ^dashboard/?$ dashboard/index.php [L]
+RewriteRule ^dashboard/orders/?$ dashboard/orders.php [L]
+RewriteRule ^dashboard/favorites/?$ dashboard/favorites.php [L]
+RewriteRule ^dashboard/addresses/?$ dashboard/addresses.php [L]
+RewriteRule ^dashboard/profile/?$ dashboard/profile.php [L]
+RewriteRule ^dashboard/settings/?$ dashboard/settings.php [L]
+RewriteRule ^dashboard/notifications/?$ dashboard/notifications.php [L]
+
+# Admin pages
+RewriteRule ^admin/?$ admin/index.php [L]
+RewriteRule ^admin/login/?$ admin/login.php [L]
+
+# API endpoints
+RewriteRule ^api/(.*)$ api/$1.php [L]
+
+# ============================================================
+# REDIRECT TO HTTPS (Uncomment for production with SSL)
+# ============================================================
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ============================================================
+# REMOVE WWW (Optional - Uncomment if needed)
+# ============================================================
+# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+# RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# ============================================================
+# CUSTOM ERROR PAGES
+# ============================================================
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
+ErrorDocument 500 /404.php
+
+# ============================================================
+# PERFORMANCE OPTIMIZATION
+# ============================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # Fonts
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+</IfModule>
+
+# Enable GZIP compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ============================================================
+# PHP SETTINGS (If allowed by host)
+# ============================================================
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>

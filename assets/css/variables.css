@@ -1,0 +1,314 @@
+/**
+ * ============================================================
+ * DESIGN SYSTEM VARIABLES
+ * Foodie3D - Premium 3D Food Ordering Platform
+ * ============================================================
+ * CSS Custom Properties for consistent theming
+ * Supports both dark and light modes
+ * ============================================================
+ */
+
+:root {
+    /* ============================================================
+       COLOR PALETTE - Primary Brand Colors
+       ============================================================ */
+    --primary-color: #ff6b35;
+    --primary-dark: #e85a2a;
+    --primary-light: #ff8c61;
+    --primary-gradient: linear-gradient(135deg, #ff6b35 0%, #ff8c61 100%);
+    
+    --secondary-color: #f7931e;
+    --secondary-dark: #e0821a;
+    --secondary-light: #ffa94d;
+    --secondary-gradient: linear-gradient(135deg, #f7931e 0%, #ffa94d 100%);
+    
+    /* Accent Colors */
+    --accent-pink: #e91e63;
+    --accent-purple: #9c27b0;
+    --accent-blue: #2196f3;
+    --accent-green: #4caf50;
+    --accent-yellow: #ffc107;
+    
+    /* ============================================================
+       DARK THEME (Default)
+       ============================================================ */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #16213e;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-glass: rgba(255, 255, 255, 0.08);
+    --bg-glass-hover: rgba(255, 255, 255, 0.12);
+    
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --text-muted: #6c757d;
+    --text-accent: var(--primary-color);
+    
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-light: rgba(255, 255, 255, 0.05);
+    
+    /* Glassmorphism Effects */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --glass-blur: blur(12px);
+    --glass-saturation: saturate(180%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(255, 107, 53, 0.4);
+    --shadow-glow-lg: 0 0 40px rgba(255, 107, 53, 0.6);
+    
+    /* ============================================================
+       GRADIENTS
+       ============================================================ */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    --gradient-hero: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    --gradient-success: linear-gradient(135deg, #4caf50 0%, #81c784 100%);
+    --gradient-warning: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+    --gradient-danger: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+    
+    /* ============================================================
+       TYPOGRAPHY
+       ============================================================ */
+    --font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    
+    --font-size-xs: 0.75rem;    /* 12px */
+    --font-size-sm: 0.875rem;   /* 14px */
+    --font-size-base: 1rem;     /* 16px */
+    --font-size-md: 1.125rem;   /* 18px */
+    --font-size-lg: 1.25rem;    /* 20px */
+    --font-size-xl: 1.5rem;     /* 24px */
+    --font-size-2xl: 2rem;      /* 32px */
+    --font-size-3xl: 2.5rem;    /* 40px */
+    --font-size-4xl: 3rem;      /* 48px */
+    --font-size-5xl: 4rem;      /* 64px */
+    --font-size-hero: clamp(2.5rem, 5vw, 5rem);
+    
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.8;
+    
+    /* ============================================================
+       SPACING
+       ============================================================ */
+    --spacing-xs: 0.25rem;   /* 4px */
+    --spacing-sm: 0.5rem;    /* 8px */
+    --spacing-md: 1rem;      /* 16px */
+    --spacing-lg: 1.5rem;    /* 24px */
+    --spacing-xl: 2rem;      /* 32px */
+    --spacing-2xl: 3rem;     /* 48px */
+    --spacing-3xl: 4rem;     /* 64px */
+    --spacing-4xl: 6rem;     /* 96px */
+    
+    /* Section Spacing */
+    --section-padding-y: 5rem;
+    --section-padding-x: 0;
+    
+    /* ============================================================
+       BORDER RADIUS
+       ============================================================ */
+    --radius-sm: 0.25rem;    /* 4px */
+    --radius-md: 0.5rem;     /* 8px */
+    --radius-lg: 1rem;       /* 16px */
+    --radius-xl: 1.5rem;     /* 24px */
+    --radius-2xl: 2rem;      /* 32px */
+    --radius-full: 9999px;
+    
+    /* Card Border Radius */
+    --card-radius: var(--radius-lg);
+    --button-radius: var(--radius-md);
+    --input-radius: var(--radius-md);
+    
+    /* ============================================================
+       TRANSITIONS
+       ============================================================ */
+    --transition-fast: 150ms ease;
+    --transition-base: 300ms ease;
+    --transition-slow: 500ms ease;
+    --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* ============================================================
+       Z-INDEX
+       ============================================================ */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    --header-height: 80px;
+    --header-height-mobile: 60px;
+    --container-max-width: 1400px;
+    --sidebar-width: 280px;
+    
+    /* ============================================================
+       STATUS COLORS
+       ============================================================ */
+    --color-success: #4caf50;
+    --color-warning: #ff9800;
+    --color-danger: #f44336;
+    --color-info: #2196f3;
+    
+    --status-pending: #ffc107;
+    --status-preparing: #2196f3;
+    --status-cooking: #ff9800;
+    --status-delivery: #9c27b0;
+    --status-delivered: #4caf50;
+    --status-cancelled: #f44336;
+}
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --bg-card: rgba(0, 0, 0, 0.02);
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --bg-glass-hover: rgba(255, 255, 255, 0.9);
+    
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-muted: #6c757d;
+    --text-accent: var(--primary-color);
+    
+    --border-color: rgba(0, 0, 0, 0.1);
+    --border-light: rgba(0, 0, 0, 0.05);
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+    
+    --gradient-dark: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    --gradient-hero: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS (for reference)
+   ============================================================ */
+/*
+    Mobile:  < 576px
+    Tablet:  576px - 768px
+    Laptop:  768px - 992px
+    Desktop: 992px - 1200px
+    Large:   > 1200px
+*/
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Text Gradients */
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-gradient-secondary {
+    background: var(--secondary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Glass Effect */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur) var(--glass-saturation);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturation);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur) var(--glass-saturation);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturation);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-primary {
+    background: var(--gradient-primary);
+}
+
+.bg-gradient-dark {
+    background: var(--gradient-dark);
+}
+
+.bg-gradient-hero {
+    background: var(--gradient-hero);
+}
+
+/* Shadow Utilities */
+.shadow-glow {
+    box-shadow: var(--shadow-glow);
+}
+
+.shadow-glow-lg {
+    box-shadow: var(--shadow-glow-lg);
+}
+
+/* Spacing Utilities */
+.section-padding {
+    padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+/* Hide Scrollbar */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: var(--radius-full);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
